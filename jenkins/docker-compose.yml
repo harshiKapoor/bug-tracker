@@ -1,4 +1,4 @@
-services:
+dockservices:
   jenkins-docker:
     image: docker:dind
     container_name: jenkins-docker
