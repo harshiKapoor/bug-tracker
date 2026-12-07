@@ -15,8 +15,23 @@ pipeline {
                 dir('bugtracker-backend'){
                     sh 'go test -v ./...'
                 }
-
             }
         }
+        stage('bugtracker-frontend-tests'){
+            agent {
+                docker {
+                    image 'node:20-alpine'
+                    reuseNode true
+                }
+                steps {
+                    echo "Running frontend tests..."
+                    dir('bugtracker-frontend'){
+                        sh 'npm install'
+                        sh 'npm test'
+                }
+            }
+
+        }
+
     }
 }
