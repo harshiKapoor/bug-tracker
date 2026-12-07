@@ -28,6 +28,7 @@ pipeline {
                     dir('bugtracker-frontend'){
                         sh 'npm install'
                         sh 'npm test'
+                    }
                 }
             }
 
@@ -35,3 +36,5 @@ pipeline {
 
     }
 }
+
+
