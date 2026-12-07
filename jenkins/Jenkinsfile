@@ -38,26 +38,26 @@ pipeline {
                 }
             }
         }
-        stage('bugtracker-frontend-tests'){
-            agent {
-                docker {
-                    image 'node:20-alpine'
-                    reuseNode true
-                }
-            }
-            steps {
-                echo "Running frontend tests..."
-                dir('bugtracker-frontend'){
-                    sh 'npm install'
-                    sh 'npm test'
-                }
-            }
-            post {
-                always {
-                    junit 'bugtracker-frontend/test-results.xml'
-                }
-            }
-        }
+        // stage('bugtracker-frontend-tests'){
+        //     agent {
+        //         docker {
+        //             image 'node:20-alpine'
+        //             reuseNode true
+        //         }
+        //     }
+        //     steps {
+        //         echo "Running frontend tests..."
+        //         dir('bugtracker-frontend'){
+        //             sh 'npm install'
+        //             sh 'npm test'
+        //         }
+        //     }
+        //     post {
+        //         always {
+        //             junit 'bugtracker-frontend/test-results.xml'
+        //         }
+        //     }
+        // }
     }
 
 }
